@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>dlna_bridge</id>
+    <name>DLNA Bridge</name>
+    <summary>Control a read-only share for a home DLNA server</summary>
+    <description>Personal settings for sharing the DLNA folder with a dedicated Nextcloud account. Requires a separate LAN bridge.</description>
+    <version>0.1.0</version>
+    <licence>AGPL-3.0-or-later</licence>
+    <author>DLNA Bridge contributors</author>
+    <namespace>DlnaBridge</namespace>
+    <category>multimedia</category>
+    <dependencies>
+        <nextcloud min-version="31" max-version="35"/>
+    </dependencies>
+    <settings>
+        <personal>OCA\DlnaBridge\Settings\Personal</personal>
+        <personal-section>OCA\DlnaBridge\Settings\Section</personal-section>
+    </settings>
+</info>

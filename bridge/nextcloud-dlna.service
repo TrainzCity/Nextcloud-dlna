@@ -1,0 +1,17 @@
+[Unit]
+Description=Nextcloud DLNA bridge
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/nextcloud-dlna/bridge.py run
+Restart=on-failure
+RestartSec=30
+UMask=0077
+NoNewPrivileges=yes
+TimeoutStopSec=20
+KillMode=control-group
+
+[Install]
+WantedBy=default.target
