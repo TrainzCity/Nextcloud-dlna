@@ -1,8 +1,10 @@
-.nc-dlna-panel {max-width: 720px; line-height: 1.55}
+.nc-dlna-panel {max-width: 750px; line-height: 1.55}
 .nc-dlna-panel .nc-dlna-row {display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; gap: 14px; padding: 18px; margin: 18px 0;
+  justify-content: space-between; gap: 14px; padding: 16px; margin: 14px 0;
   border: 1px solid var(--color-border, #888); border-radius: var(--border-radius-large, 12px)}
-.nc-dlna-panel .nc-dlna-row > div {flex: 1 1 245px}
-.nc-dlna-panel #nc-dlna-state {color: var(--color-text-maxcontrast, inherit); margin: 4px 0 0}
-.nc-dlna-panel #nc-dlna-toggle {min-height: 44px; padding: 8px 20px; cursor: pointer}
-.nc-dlna-panel #nc-dlna-toggle:disabled {cursor: wait}
+.nc-dlna-panel .nc-dlna-row > div {flex: 1 1 245px; min-width: 0; overflow-wrap: anywhere}
+.nc-dlna-panel #nc-dlna-path {display:block; width:100%; box-sizing:border-box; margin:6px 0 0}
+.nc-dlna-panel h3 {margin:24px 0 4px; font-weight:600}
+.nc-dlna-panel #nc-dlna-state,.nc-dlna-panel .nc-dlna-row p {color:var(--color-text-maxcontrast,inherit)}
+.nc-dlna-panel button {min-height:44px; padding:8px 16px; margin:8px 0}
+.nc-dlna-panel button:disabled {cursor:wait}

@@ -5,9 +5,6 @@ namespace OCA\DlnaBridge\Settings;
 
 use OCA\DlnaBridge\AppInfo\Application;
 use OCP\AppFramework\Http\TemplateResponse;
-use OCP\Files\Folder;
-use OCP\Files\IRootFolder;
-use OCP\Files\NotFoundException;
 use OCP\IAppConfig;
 use OCP\IURLGenerator;
 use OCP\IUserManager;
@@ -19,7 +16,6 @@ final class Personal implements ISettings {
         private IAppConfig $config,
         private IUserSession $session,
         private IUserManager $users,
-        private IRootFolder $root,
         private IURLGenerator $urls,
     ) {}
 
@@ -33,20 +29,12 @@ final class Personal implements ISettings {
         if ($reader === '' || $reader === $owner || $this->users->get($reader)?->getUID() !== $reader) {
             return ['error' => 'Администратору нужно указать ID отдельной служебной записи.'];
         }
-        try {
-            $node = $this->root->getUserFolder($uid)->get('DLNA');
-            if (!($node instanceof Folder) || $node->getOwner()?->getUID() !== $uid) {
-                return ['error' => 'Папка DLNA должна принадлежать вам.'];
-            }
-            return [
-                'owner' => $uid,
-                'reader' => $reader,
-                'fileid' => (string)$node->getId(),
-                'endpoint' => $this->urls->getWebroot() . '/ocs/v2.php/apps/files_sharing/api/v1/shares',
-            ];
-        } catch (NotFoundException $e) {
-            return ['error' => 'Создайте в корне раздела «Файлы» папку DLNA и обновите страницу.'];
-        }
+        return [
+            'owner' => $uid,
+            'reader' => $reader,
+            'endpoint' => $this->urls->getWebroot() . '/ocs/v2.php/apps/files_sharing/api/v1/shares',
+            'dav' => $this->urls->getWebroot() . '/remote.php/dav/files/' . rawurlencode($uid),
+        ];
     }
 
     public function getForm(): TemplateResponse {

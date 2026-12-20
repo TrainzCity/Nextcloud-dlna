@@ -3,9 +3,9 @@
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>dlna_bridge</id>
     <name>DLNA Bridge</name>
-    <summary>Control a read-only share for a home DLNA server</summary>
-    <description>Personal settings for sharing the DLNA folder with a dedicated Nextcloud account. Requires a separate LAN bridge.</description>
-    <version>0.1.0</version>
+    <summary>Control read-only shares for a home DLNA server</summary>
+    <description>Personal settings for sharing selected files and folders with a dedicated Nextcloud account. Requires a separate LAN bridge.</description>
+    <version>0.2.0</version>
     <licence>AGPL-3.0-or-later</licence>
     <author>DLNA Bridge contributors</author>
     <namespace>DlnaBridge</namespace>
